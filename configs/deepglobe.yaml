@@ -1,0 +1,31 @@
+# ── Dataset ──────────────────────────────────────────────────────────────────
+dataset: deepglobe
+nclass: 7
+crop_size: 518 # 528
+data_root: Deepglobe
+
+# ── Training ──────────────────────────────────────────────────────────────────
+epochs: 50
+batch_size: 4          
+lr: 0.000005
+lr_multi: 40.0
+
+criterion:
+  name: CELoss
+  kwargs:
+    ignore_index: 255
+
+conf_thresh: 0.95
+
+# ── Model ─────────────────────────────────────────────────────────────────────
+model: dpt
+backbone: dinov2_small
+lock_backbone: False
+
+sam_purity_thresh: 0.60      
+
+memory_bank:
+  enabled: true
+  momentum: 0.999        
+  temperature: 1.0       
+  loss_weight: 0.5       

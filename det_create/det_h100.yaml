@@ -1,0 +1,25 @@
+name: uffm
+description: uffm
+workspace: wangshanwen
+project: uffm
+resources:
+ resource_pool: H10080G_device
+  slots_per_trial: 1
+  max_slots: 1
+bind_mounts:
+  - host_path: /home/fds-admin/determinedai_files
+    container_path: /home/fds-admin/determinedai_files
+  - host_path: /home/fds-admin/user_files
+    container_path: /home/fds-admin/user_files
+environment:
+  force_pull_image: true
+  image: 100.74.185.9:80/uffm/uffm:latest
+  registry_auth:
+    username: wangshanwen
+    password: Fds00000000
+    serveraddress: 100.74.185.9:80
+searcher:
+  name: single
+  metric: accuracy
+entrypoint:
+    sh scripts/train_pot_1_100.sh 1 29501
